@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проектные задачи — Dark Purple</title>
+    
+    <style>
+        /* --- Основные настройки --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2e1a47 0%, #4a306b 50%, #1c0f3d 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 650px;
+            background: linear-gradient(145deg, #3d2b5c 0%, #5a4278 100%);
+            padding: 3rem 2.5rem;
+            border-radius: 20px;
+            box-shadow: 
+                0 20px 60px rgba(44, 36, 59, 0.5),
+                0 15px 30px rgba(76, 58, 85, 0.3);
+            backdrop-filter: blur(8px);
+            border: 1px solid #6a4c8a;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-weight: 700;
+            color: #f3e8fa;
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 5px;
+            background: linear-gradient(90deg, #a882bb 0%, #e8d6f4 100%);
+            margin: 0.8rem auto;
+            border-radius: 3px;
+        }
+
+        /* --- Секции с названиями --- */
+        .section {
+            margin-bottom: 2.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #bfaee6;
+            margin-bottom: 1rem;
+            display: inline-block;
+            font-weight: 600;
+            border-left: 3px solid #7c4f98;
+            padding-left: 12px;
+        }
+
+        /* --- Список пунктов с анимацией --- */
+        ul {
+            list-style: none;
+            padding-left: 2px;
+        }
+
+        .item {
+            position: relative;
+            padding: 0.9rem 1.3rem;
+            margin-bottom: 0.75rem;
+            border-radius: 12px;
+            background-color: #4a386a;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #f5e6fa;
+        }
+
+        /* --- Стили "галочки" (маркер) --- */
+        .item::before {
+            content: '✦'; /* Фиолетовая звездочка-маркер */
+            position: absolute;
+            left: -2.3rem;
+            top: 50%;
+            transform: translateY(-50%) scale(0);
+            color: #d8c4f0;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        /* --- Эффект при наведении (HOVER) --- */
+        .item:hover {
+            background-color: linear-gradient(145deg, #6a528f 0%, #8e71ad 100%);
+            transform: translateX(6px) translateY(-3px);
+            box-shadow: 
+                6px 8px 16px rgba(44, 36, 59, 0.6),
+                inset 0 -4px 0 rgba(126, 96, 170, 0.2);
+        }
+
+        /* Анимация маркера при наведении */
+        .item:hover::before {
+            transform: translateY(-50%) scale(1) rotate(-8deg);
+            color: #f3e8fa;
+        }
+
+        /* --- Дополнительный эффект свечения --- */
+        @keyframes glow-purple {
+            from { 
+                box-shadow: 0 0 4px rgba(166, 129, 255, 0.4); 
+            }
+            to { 
+                box-shadow: 0 0 18px rgba(166, 129, 255, 0.9), inset 0 0 12px rgba(166, 129, 255, 0.4);
+            }
+        }
+
+        .item:hover {
+            animation: glow-purple 1s ease-out;
+        }
+
+        /* Адаптив */
+        @media (max-width: 700px) {
+            body { padding: 1rem 1rem; }
+            .container { 
+                max-width: 95%; 
+                padding: 2.5rem 1.8rem;
+            }
+            h1 { margin-bottom: 2rem; }
+        }
+
+        /* --- Подвал --- */
+        footer {
+            text-align: center;
+            margin-top: 2.2rem;
+            font-size: 0.85rem;
+            color: #c3b0e6;
+            border-top: 1px solid #4a386a;
+            padding-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Наши проекты</h1>
+
+        <!-- Блок "От меня" -->
+        <div class="section">
+            <span class="section-title">От меня:</span>
+            <ul>
+                <li class="item"><strong>*Качественный монтаж</strong></li>
+                <li class="item"><strong>*Призыв к админке</strong></li>
+                <li class="item"><strong>*Безоговорочное согласование сценариев с вами</strong></li>
+                <li class="item" style="border-left: 3px solid #f4c19e;">
+                    <em style="color:#fbe0cc">— *Ютуб (видео-формат)</em>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Блок "От вас" -->
+        <div class="section">
+            <span class="section-title">От вас:</span>
+            <ul>
+                <li class="item"><strong>*Разрешение</strong></li>
+                <li class="item"><strong>*Инструктаж</strong></li>
+            </ul>
+        </div>
+
+        <footer>Ваш персональный план действий — Dark Purple Edition</footer>
+    </div>
+
+</body>
+</html>
